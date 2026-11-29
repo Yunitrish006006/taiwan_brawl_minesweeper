@@ -10,7 +10,7 @@ import 'minesweeper_localizations.dart';
 
 // Flutter 3.50 release builds can jump to an unresolved deferred closure
 // from State.setState. Schedule the same rebuild after synchronous mutations.
-mixin _DeferredGameState<T extends StatefulWidget> on State<T> {
+abstract class _DeferredGameState<T extends StatefulWidget> extends State<T> {
   void rebuildAfterMutation() {
     if (mounted) (context as Element).markNeedsBuild();
   }
@@ -41,8 +41,7 @@ class MinesweeperHome extends StatefulWidget {
   State<MinesweeperHome> createState() => _MinesweeperHomeState();
 }
 
-class _MinesweeperHomeState extends State<MinesweeperHome>
-    with _DeferredGameState<MinesweeperHome> {
+class _MinesweeperHomeState extends _DeferredGameState<MinesweeperHome> {
   BoardSize _selected = BoardSize.nine;
   MinesweeperMode _mode = MinesweeperMode.classic;
   MinesweeperGame? _game;
@@ -222,8 +221,7 @@ class _GameView extends StatefulWidget {
   State<_GameView> createState() => _GameViewState();
 }
 
-class _GameViewState extends State<_GameView>
-    with _DeferredGameState<_GameView> {
+class _GameViewState extends _DeferredGameState<_GameView> {
   static const dragSlop = 12.0;
   Timer? _timer;
   bool _moved = false;
@@ -485,8 +483,7 @@ class _MinerJoystick extends StatefulWidget {
   State<_MinerJoystick> createState() => _MinerJoystickState();
 }
 
-class _MinerJoystickState extends State<_MinerJoystick>
-    with _DeferredGameState<_MinerJoystick> {
+class _MinerJoystickState extends _DeferredGameState<_MinerJoystick> {
   static const _size = 150.0;
   static const _knobSize = 48.0;
   static const _maxTravel = 43.0;
